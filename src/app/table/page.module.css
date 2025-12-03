@@ -1,0 +1,429 @@
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 3rem 2rem;
+    background-color: var(--background);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    max-width: 800px;
+}
+
+.title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #111;
+    letter-spacing: -0.025em;
+}
+
+.controls {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    background: var(--surface);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 1000px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.controlRow {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.controlGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 220px;
+    position: relative;
+}
+
+.label {
+    font-size: 0.875rem;
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+.helperText {
+    font-size: 0.8rem;
+    color: var(--secondary);
+    margin-top: 0.25rem;
+    max-width: 250px;
+    line-height: 1.4;
+}
+
+.radioGroup {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0.5rem 0;
+}
+
+.radioLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    color: var(--foreground);
+    font-size: 0.95rem;
+}
+
+.radio {
+    accent-color: var(--primary);
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.375rem;
+    font-family: inherit;
+    cursor: pointer;
+    width: 100%;
+    outline: none;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+}
+
+/* Custom Dropdown Styles */
+.dropdownButton {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.375rem;
+    font-family: inherit;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.dropdownButton:hover {
+    border-color: #adb5bd;
+}
+
+.dropdownButton:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+}
+
+.dropdownMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    margin-top: 0.25rem;
+    padding: 0.25rem;
+    z-index: 50;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.dropdownItem {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    border-radius: 0.25rem;
+    transition: background 0.15s;
+    font-size: 0.9rem;
+}
+
+.dropdownItem:hover {
+    background: var(--surface-hover);
+}
+
+.checkbox {
+    accent-color: var(--primary);
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+}
+
+.tableContainer {
+    width: 100%;
+    max-width: 1000px;
+    overflow-x: auto;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.table th,
+.table td {
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+    text-transform: none;
+    font-size: 0.875rem;
+    border-bottom: 2px solid var(--border);
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.table tr:hover td {
+    background: #f8f9fa;
+}
+
+.footerSelect {
+    background: transparent;
+    border: 1px dashed #adb5bd;
+    color: var(--primary);
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    outline: none;
+    text-align: center;
+    -webkit-appearance: none;
+    appearance: none;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.footerSelect:hover {
+    background: rgba(0, 86, 179, 0.05);
+    border-color: var(--primary);
+}
+
+.footerSelect option {
+    background: var(--surface);
+    color: var(--foreground);
+}
+
+.backLink {
+    margin-top: 2.5rem;
+    display: inline-block;
+    color: var(--secondary);
+    font-weight: 500;
+    transition: color 0.2s;
+    font-size: 0.9rem;
+}
+
+.backLink:hover {
+    color: var(--primary);
+}
+
+.input {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--foreground);
+    padding: 0.375rem 0.5rem;
+    border-radius: 0.25rem;
+    font-family: inherit;
+    outline: none;
+    width: 100%;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.input:hover {
+    background-color: #f8f9fa;
+}
+
+.input:focus {
+    background-color: var(--surface);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(0, 86, 179, 0.1);
+}
+
+/* Cell & Loader Styles */
+.cellContent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 100px;
+}
+
+.loader {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.commentBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #adb5bd;
+    padding: 2px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    opacity: 0; /* Hidden by default */
+}
+
+.table tr:hover .commentBtn {
+    opacity: 1; /* Show on row hover */
+}
+
+.commentBtn:hover {
+    color: var(--primary);
+    background: rgba(0, 86, 179, 0.1);
+}
+
+.infoSection {
+    margin-top: 3rem;
+    max-width: 800px;
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+}
+
+.infoSection h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--foreground);
+}
+
+.infoSection p {
+    color: var(--secondary);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.infoSection ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    color: var(--secondary);
+    margin-bottom: 1rem;
+}
+
+.infoSection li {
+    margin-bottom: 0.5rem;
+}
+
+/* Dialog Styles */
+.dialogOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    backdrop-filter: blur(2px);
+}
+
+.dialog {
+    background: var(--surface);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border);
+}
+
+.dialogTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--foreground);
+}
+
+.dialogTextarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--foreground);
+    font-family: inherit;
+    margin-bottom: 1.5rem;
+    resize: vertical;
+    outline: none;
+}
+
+.dialogTextarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(0, 86, 179, 0.1);
+}
+
+.dialogActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.buttonSecondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--secondary);
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.buttonSecondary:hover {
+    background: var(--surface-hover);
+    color: var(--foreground);
+}
